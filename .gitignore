@@ -9,3 +9,6 @@ ios/.build/
 ios/Ir2Kit/.build/
 xcuserdata/
 ios/Ir2/Info.plist
+ios/Ir2/Ir2.entitlements
+ios/Ir2Widget/Info.plist
+ios/Ir2Widget/Ir2Widget.entitlements

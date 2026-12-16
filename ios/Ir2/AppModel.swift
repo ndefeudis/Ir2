@@ -1,6 +1,7 @@
 import Foundation
 import Ir2Kit
 import Observation
+import WidgetKit
 
 /// A saved look the phone can put on the car with one tap. Kept on the phone only.
 struct Preset: Codable, Identifiable, Hashable {
@@ -69,6 +70,7 @@ final class AppModel {
 
     func unpair() async {
         await client.unpair()
+        clearWidget()
         pairing = nil
         status = nil
         settings = nil
@@ -82,7 +84,7 @@ final class AppModel {
         do {
             lastError = nil
             let st = try await client.status()
-            status = st
+            publish(st)
             settings = try await client.settings()
             if !sending, let c = st.ambient.color.flatMap(AmbientPalette.parse) { draftColor = c }
             if !sending, let b = st.ambient.brightness { draftBrightness = b }
@@ -117,7 +119,7 @@ final class AppModel {
             }
             try? await Task.sleep(nanoseconds: 250_000_000)
         }
-        if let st = try? await client.status() { status = st }
+        if let st = try? await client.status() { publish(st) }
     }
 
     /// Puts the look on the car and keeps it as the mod's saved look.
@@ -162,12 +164,28 @@ final class AppModel {
             settings = try await client.saveSettings(values)
             pairing = await client.pairing
             lastError = nil
-            if let st = try? await client.status() { status = st }
+            if let st = try? await client.status() { publish(st) }
             return true
         } catch {
             handle(error)
             return false
         }
+    }
+
+    // MARK: the widget
+
+    private let snapshots = SnapshotStore()
+
+    /// Keeps a status read from the car, and hands it to the Home and Lock Screen widget.
+    private func publish(_ st: CarStatus) {
+        status = st
+        snapshots.save(CarSnapshot(carName: carName, status: st))
+        WidgetCenter.shared.reloadTimelines(ofKind: SnapshotStore.widgetKind)
+    }
+
+    private func clearWidget() {
+        snapshots.clear()
+        WidgetCenter.shared.reloadTimelines(ofKind: SnapshotStore.widgetKind)
     }
 
     // MARK: -
@@ -178,6 +196,7 @@ final class AppModel {
             // the car forgot this phone (removed on its screen): start over
             Task {
                 await client.forget()
+                clearWidget()
                 pairing = nil
             }
         }

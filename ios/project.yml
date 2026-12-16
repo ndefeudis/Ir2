@@ -23,6 +23,12 @@ targets:
       - path: Ir2
     dependencies:
       - package: Ir2Kit
+      - target: Ir2Widget
+    entitlements:
+      # the app and the widget share the last car status through this app group
+      path: Ir2/Ir2.entitlements
+      properties:
+        com.apple.security.application-groups: [group.dev.ir2.companion]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.ir2.companion
@@ -40,6 +46,34 @@ targets:
         NSLocalNetworkUsageDescription: "Ir2 talks to your car's head unit over the car's Wi-Fi to change its look."
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
+  Ir2Widget:
+    # Home and Lock Screen widget: shows the status the app last read from the car
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Ir2Widget
+    dependencies:
+      - package: Ir2Kit
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+    entitlements:
+      path: Ir2Widget/Ir2Widget.entitlements
+      properties:
+        com.apple.security.application-groups: [group.dev.ir2.companion]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.ir2.companion.widget
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+    info:
+      path: Ir2Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Ir2
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
 schemes:
   Ir2:
     build:

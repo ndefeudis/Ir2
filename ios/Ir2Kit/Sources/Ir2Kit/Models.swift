@@ -20,17 +20,31 @@ public struct CarStatus: Codable, Sendable, Equatable {
         public var holding: Bool
         public var color: String?
         public var brightness: Int?
+
+        public init(holding: Bool, color: String?, brightness: Int?) {
+            self.holding = holding
+            self.color = color
+            self.brightness = brightness
+        }
     }
 
     public struct Guard: Codable, Sendable, Equatable {
         public var onlyInPark: Bool
         enum CodingKeys: String, CodingKey { case onlyInPark = "only_in_park" }
+
+        public init(onlyInPark: Bool) { self.onlyInPark = onlyInPark }
     }
 
     /// nil: the car didn't answer
     public var parked: Bool?
     public var ambient: Ambient
     public var `guard`: Guard
+
+    public init(parked: Bool?, ambient: Ambient, guard: Guard) {
+        self.parked = parked
+        self.ambient = ambient
+        self.guard = `guard`
+    }
 }
 
 /// POST /v1/ambient's answer
