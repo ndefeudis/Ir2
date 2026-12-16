@@ -28,7 +28,7 @@ struct SnapshotEntry: TimelineEntry {
 
 struct SnapshotProvider: TimelineProvider {
     static let sample = CarSnapshot(
-        carName: "Ir2",
+        carName: "Ioniq 5",
         status: CarStatus(parked: true, ambient: .init(holding: true, color: "10f4fc", brightness: 6), guard: .init(onlyInPark: true)),
         at: Date().addingTimeInterval(-300))
 

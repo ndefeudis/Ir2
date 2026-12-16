@@ -10,7 +10,7 @@ final class SnapshotTests: XCTestCase {
         let status = CarStatus(parked: true,
                                ambient: .init(holding: true, color: "ff321d", brightness: 6),
                                guard: .init(onlyInPark: true))
-        let snap = CarSnapshot(carName: "Ir2", status: status, at: Date(timeIntervalSince1970: 1_800_000_000))
+        let snap = CarSnapshot(carName: "Ioniq 5", status: status, at: Date(timeIntervalSince1970: 1_800_000_000))
         store.save(snap)
         XCTAssertEqual(store.load(), snap)
         XCTAssertEqual(snap.ambientColor, 0xff321d)
