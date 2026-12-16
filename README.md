@@ -55,19 +55,6 @@ cd ios && xcodegen && open Ir2.xcodeproj
 Pick your team under *Signing & Capabilities* (a free Apple ID works for your own phone)
 and run on your iPhone. The first connection asks for **Local Network** access: allow it.
 
-### The widget
-
-The app comes with a Home and Lock Screen widget, **Car status**: the gear (in Park or not),
-the ambient light (the phone's colour and brightness, or the car's own) and whether Only in
-Park is on, with how long ago that was read. Sizes: small and medium on the Home Screen, and
-the circle, rectangle and line on the Lock Screen.
-
-The widget doesn't talk to the car. The car only answers on its own Wi-Fi, and only to the
-paired app, which keeps the key and counter. So each time the app reads the car's status, it
-saves it in the app group `group.dev.ir2.companion` and the widget redraws. Open the app in
-the car to bring it up to date. With your own team, Xcode registers the app group when you
-pick the team for both the **Ir2** and **Ir2Widget** targets.
-
 ## Build and install the car mod
 
 You need the Android SDK (`ANDROID_HOME`; Android Studio installs one), a JDK, and
